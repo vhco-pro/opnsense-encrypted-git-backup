@@ -91,7 +91,7 @@ jobs:
           git switch -C main "$SOURCE"
       - name: Check the shared action calculation before tagging
         id: calculation
-        uses: michielvha/gitversion-tag-action@8cf5869816cf71437052ac97d086e00526bf2d89 # v7.0.4
+        uses: michielvha/gitversion-tag-action@c404e130cd8075e7e78a5192e2355356bc25357c # v7.0.9
         with:
           prefix: v
           dry-run: 'true'
@@ -113,7 +113,7 @@ jobs:
           GIT_CONFIG_COUNT: '1'
           GIT_CONFIG_KEY_0: credential.https://github.com.helper
           GIT_CONFIG_VALUE_0: '!gh auth git-credential'
-        uses: michielvha/gitversion-tag-action@8cf5869816cf71437052ac97d086e00526bf2d89 # v7.0.4
+        uses: michielvha/gitversion-tag-action@c404e130cd8075e7e78a5192e2355356bc25357c # v7.0.9
         with:
           prefix: v
           dry-run: 'false'
