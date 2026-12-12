@@ -1,37 +1,40 @@
-# OPNsense encrypted Git backup
+<div align="center">
 
-A native OPNsense backup provider for encrypted configuration snapshots in Git.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-dark.svg">
+  <img src="docs/assets/readme/banner-light.svg" alt="OPNsense Encrypted Git Backup by VH &amp; Co">
+</picture>
 
-The first implementation is merged. Configure it through OPNsense’s Backups
-screen and use the native scheduling interface. Recovery uses OPNsense’s
-encrypted configuration export format. See the [feature specification](docs/specs/native-encrypted-git-backup.md)
-for the integration, migration and verification scope.
+[![Latest release](https://img.shields.io/github/v/release/vhco-pro/opnsense-encrypted-git-backup?style=flat-square&label=release)](https://github.com/vhco-pro/opnsense-encrypted-git-backup/releases/latest)
+[![PHP checks](https://github.com/vhco-pro/opnsense-encrypted-git-backup/actions/workflows/php.yml/badge.svg?branch=main)](https://github.com/vhco-pro/opnsense-encrypted-git-backup/actions/workflows/php.yml)
+[![BSD 2-Clause license](https://img.shields.io/badge/license-BSD--2--Clause-blue?style=flat-square)](LICENSE)
 
-## Installation and release status
+[Install](docs/installation.md) · [Compatibility](docs/compatibility.md) · [Restore](docs/recovery.md) · [Migrate](docs/legacy-migration.md)
 
-[Version 0.1.0](https://github.com/vhco-pro/opnsense-encrypted-git-backup/releases/tag/v0.1.0)
-is available from the signed package repository at `https://pkg.vhco.pro`.
-The first release targets the compatible OPNsense runtime on FreeBSD amd64.
-Verify the repository's signing key before installing.
+</div>
 
-See the [installation guide](docs/installation.md) for installation requirements,
-the [compatibility notes](docs/compatibility.md) for the verified runtime, and
-the [recovery guide](docs/recovery.md) to test restoring a backup.
+OPNsense Encrypted Git Backup is an independent plugin from VH & Co.
+It saves password-encrypted firewall configuration snapshots to a Git repository over SSH.
 
-## Design references
+Set it up under **System → Configuration → Backups** and use OPNsense's **Remote backup** job to schedule it.
+The status page shows the last verified backup and its remote commit, so you can find the exact snapshot in Git.
 
-- [OPNsense plugin development](https://docs.opnsense.org/development/examples/helloworld.html)
-- [Native Git backup](https://docs.opnsense.org/manual/git-backup.html)
-- [Existing upstream encryption discussion](https://github.com/opnsense/plugins/issues/5833)
+## Get started
 
-Plugin code is licensed under [BSD-2-Clause](LICENSE). The VH & Co logo uses
-its [logo-specific notice](web/packages/public/_site/VHCO-LOGO-NOTICE.txt).
-This independent plugin uses
-OPNsense interfaces. Upstream submission is a separate maintainer
-decision and would require upstream review.
+Install from the [signed VHCO package repository](https://pkg.vhco.pro/).
+The [installation guide](docs/installation.md) walks you through checking compatibility and the signing key, setting up a private Git repository and verifying your first backup.
+Use a test appliance first. The documented test appliance ran **OPNsense Community Edition 26.7.9_1 on amd64** with package ABI `FreeBSD:15:amd64`. See the [compatibility notes](docs/compatibility.md) for the tested runtime.
 
-## Package homepage
+[![The Encrypted Git form in OPNsense with an example SSH repository, branch and credential references](docs/images/backup-provider.png)](docs/images/backup-provider.png)
 
-The VHCO Packages homepage source lists repositories and setup guides.
-See [homepage development and verification](web/packages/README.md) for its native preview,
-browser checks and independent Cloudflare pipeline.
+The Encrypted Git provider with example settings on a test appliance.
+
+## Restore or migrate
+
+Each backup commit contains an encrypted OPNsense export and snapshot metadata. Pick a verified commit to [restore an encrypted backup](docs/recovery.md) on an isolated appliance. Keep the password for each snapshot separately from the repository. To compare configurations, decrypt the relevant exports first.
+
+If you already use the plaintext Git provider, follow the [migration guide](docs/legacy-migration.md) before switching. Earlier plaintext commits remain readable in Git after migration.
+
+## Project and license
+
+The code is licensed under [BSD-2-Clause](LICENSE). The VH & Co logo is covered by its [separate notice](web/packages/public/_site/VHCO-LOGO-NOTICE.txt). Any submission to OPNsense would require a separate maintainer decision and upstream review.

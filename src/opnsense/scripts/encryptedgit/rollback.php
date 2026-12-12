@@ -90,9 +90,12 @@ try {
                 Credentials::privateFile($checkpoint);
                 $closedBytes = file_get_contents($closing, false, null, 0, 4096);
                 $closedRecord = $closedBytes === false ? null : json_decode($closedBytes, true, 8, JSON_THROW_ON_ERROR);
+                $closedCheckpoint = is_array($closedRecord) ? ($closedRecord['checkpoint'] ?? null) : null;
+                $checkpointDigest = hash_file('sha256', $checkpoint);
                 if (
-                    !is_array($closedRecord)
-                    || ($closedRecord['checkpoint'] ?? null) !== hash_file('sha256', $checkpoint)
+                    !is_string($closedCheckpoint)
+                    || $checkpointDigest === false
+                    || !hash_equals($checkpointDigest, $closedCheckpoint)
                     || file_exists($retained) || is_link($retained)
                     || !unlink($closing)
                 ) {
@@ -174,9 +177,13 @@ try {
                 $revision = hash('sha256', (string)$config);
                 $settings = $captureProviderSettings((string)$config);
                 $savedSettings = is_array($record) ? ($record['settings'] ?? null) : null;
+                $savedCheckpoint = is_array($record) ? ($record['checkpoint'] ?? null) : null;
+                $retainedDigest = hash_file('sha256', $retained);
                 if (
                     !is_string($savedSettings)
-                    || ($record['checkpoint'] ?? null) !== hash_file('sha256', $retained)
+                    || !is_string($savedCheckpoint)
+                    || $retainedDigest === false
+                    || !hash_equals($retainedDigest, $savedCheckpoint)
                 ) {
                     throw new RuntimeException('The retained rollback pair is invalid.');
                 }
@@ -184,7 +191,8 @@ try {
                     echo $revision . PHP_EOL;
                     exit(0);
                 }
-                if ($revision !== ($expected ?? ($record['configuration'] ?? null))) {
+                $expectedRevision = $expected ?? ($record['configuration'] ?? null);
+                if (!is_string($expectedRevision) || !hash_equals($revision, $expectedRevision)) {
                     throw new RuntimeException('The checkpoint or native configuration changed.');
                 }
                 if ($action === 'restore-settings') {
