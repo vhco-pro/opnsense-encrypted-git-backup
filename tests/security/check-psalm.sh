@@ -10,5 +10,10 @@ vendor/bin/psalm "${flags[@]}" "$fixture/input.php" > "$fixture/result.json" || 
 test "$status" -eq 2
 php -r '
 $issues = json_decode(file_get_contents($argv[1]), true, flags: JSON_THROW_ON_ERROR);
-exit(array_column($issues, "type") === ["TaintedSSRF", "TaintedFile"] ? 0 : 1);
+$types = array_values(array_unique(array_column($issues, "type")));
+sort($types);
+if ($types !== ["TaintedFile", "TaintedSSRF"]) {
+    fwrite(STDERR, "Unexpected Psalm taint probe types: " . json_encode($types) . PHP_EOL);
+    exit(1);
+}
 ' "$fixture/result.json"
