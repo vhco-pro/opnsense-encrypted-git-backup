@@ -52,7 +52,7 @@ jobs:
 
   tag:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'tag' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     environment: signed-feed-production
     permissions:
@@ -135,7 +135,7 @@ jobs:
 
   verify-release:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'verify-release' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     environment: signed-feed-production
     steps:
@@ -164,7 +164,7 @@ jobs:
 
   publish:
     if: github.event_name == 'workflow_dispatch' && inputs.mode == 'publish' && github.ref == 'refs/heads/main' && vars.SIGNED_FEED_PRODUCTION_APPROVED == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
     environment: signed-feed-production
     permissions:
