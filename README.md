@@ -1,9 +1,6 @@
-<div align="center">
+# OPNsense Encrypted Git Backup
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/banner-dark.svg">
-  <img src="docs/assets/readme/banner-light.svg" alt="OPNsense Encrypted Git Backup by VH &amp; Co">
-</picture>
+<div align="center">
 
 [![Latest release](https://img.shields.io/github/v/release/vhco-pro/opnsense-encrypted-git-backup?style=flat-square&label=release)](https://github.com/vhco-pro/opnsense-encrypted-git-backup/releases/latest)
 [![PHP checks](https://github.com/vhco-pro/opnsense-encrypted-git-backup/actions/workflows/php.yml/badge.svg?branch=main)](https://github.com/vhco-pro/opnsense-encrypted-git-backup/actions/workflows/php.yml)
